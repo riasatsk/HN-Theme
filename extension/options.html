@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HN Theme · Settings</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="ui.css">
+  <script src="settings.js" defer></script>
+  <script src="appearance.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body class="options">
+  <header>
+    <div class="bar">
+      <img src="icons/48.png" alt="" width="32" height="32">
+      <h1>HN Theme</h1>
+      <div class="grow"></div>
+      <a class="open" href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Open Hacker News ↗</a>
+      <label class="switch"><span id="power">Enabled</span><input type="checkbox" role="switch" aria-label="Enable HN Theme" data-key="enabled"></label>
+    </div>
+  </header>
+  <main>
+    <section id="controls" aria-label="Appearance controls">
+      <div id="saveError" role="alert" hidden></div>
+      <div class="tabs" id="sections" role="group" aria-label="Settings sections"></div>
+      <div id="themes">
+        <div id="palettes"></div>
+        <div class="setting compact">
+          <label for="accent">Accent color</label>
+          <button type="button" class="text" id="clearAccent">Use preset</button>
+          <input type="color" id="accent">
+        </div>
+        <p id="contrast" role="status" hidden></p>
+        <details id="editor">
+          <summary>Custom theme</summary>
+          <div class="editor-content">
+            <label>Theme name<input id="customName" maxlength="32" type="text" autocomplete="off"></label>
+            <div id="colors"></div>
+            <p id="colorWarning" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="primary" id="saveTheme">Save &amp; apply</button>
+              <button type="button" id="import">Import</button>
+              <button type="button" id="export">Export</button>
+              <input type="file" id="themeFile" accept="application/json,.json" hidden>
+            </div>
+            <p class="hint">Saving replaces your custom preset. Export a copy to keep it.</p>
+          </div>
+        </details>
+      </div>
+      <div id="stories" hidden></div>
+      <div id="discussion" hidden></div>
+      <div id="extras" hidden></div>
+      <div class="actions resets">
+        <button id="reset" class="text" type="button">Reset section</button>
+        <button id="resetAll" class="text" type="button">Reset all</button>
+      </div>
+      <dialog id="confirm">
+        <h2>Reset all settings?</h2>
+        <p>This removes your saved custom theme, personal keywords and reading preferences.</p>
+        <form method="dialog" class="actions"><button value="cancel" autofocus>Cancel</button><button class="primary" value="reset">Reset all</button></form>
+      </dialog>
+    </section>
+    <section class="showcase" aria-label="Live preview">
+      <div class="preview-bar">
+        <h2>Live preview</h2>
+        <div class="tabs" id="views" role="group" aria-label="Preview page"></div>
+      </div>
+      <div class="frame"><iframe id="sample" src="sample.html" title="Sample Hacker News pages"></iframe></div>
+      <div class="caption"><span id="description"></span><span id="status" role="status"></span></div>
+    </section>
+  </main>
+
+</body>
+</html>

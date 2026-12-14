@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HN Theme</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="ui.css">
+  <script src="settings.js" defer></script>
+  <script src="appearance.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body class="popup">
+  <header>
+    <div class="bar">
+      <img src="icons/48.png" alt="" width="32" height="32">
+      <h1>HN Theme</h1>
+      <div class="grow"></div>
+
+      <label class="switch"><span id="power">Enabled</span><input type="checkbox" role="switch" aria-label="Enable HN Theme" data-key="enabled"></label>
+    </div>
+  </header>
+  <main>
+    <section id="controls" aria-label="Appearance controls">
+      <div id="saveError" role="alert" hidden></div>
+      <div id="palettes"></div>
+      <div class="tabs" id="sections" role="group" aria-label="Reading controls"></div>
+      <div id="stories" hidden></div>
+      <div id="discussion" hidden></div>
+
+    </section>
+
+  </main>
+  <footer><span role="status" id="status"></span><button type="button" class="text" id="settings">All settings <span aria-hidden="true">↗</span></button></footer>
+</body>
+</html>

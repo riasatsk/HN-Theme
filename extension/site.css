@@ -1,0 +1,179 @@
+/* Every rule is gated by one root attribute. HN keeps ownership of its markup. */
+html[data-hnt] {
+  color-scheme: var(--hnt-scheme);
+  --hnt-rule: color-mix(in srgb, var(--hnt-muted) 24%, transparent);
+  --hnt-soft: color-mix(in srgb, var(--hnt-accent) 8%, var(--hnt-paper));
+  --hnt-chrome: system-ui, sans-serif;
+  background: var(--hnt-paper);
+}
+html[data-hnt] body {
+  margin: 0 !important;
+  padding: 0 clamp(8px, 2vw, 28px) 24px;
+  background: var(--hnt-paper) !important;
+  color: var(--hnt-ink);
+  font: 15px/1.5 var(--hnt-chrome);
+  overflow-wrap: anywhere;
+}
+html[data-hnt] :is(td, th, form, label, .admin, .pagetop, .yclinks, .pagetop b, .topsel, .title, .default) {
+  font-family: var(--hnt-chrome);
+  color: var(--hnt-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-hnt] :is(a:link, a:visited) { color: var(--hnt-link); text-decoration: none; }
+html[data-hnt] a:hover { text-decoration: underline !important; text-underline-offset: .18em; }
+html[data-hnt] :focus-visible { outline: 2px solid var(--hnt-accent); outline-offset: 2px; }
+html[data-hnt] :is(hr, table, td) { border-color: var(--hnt-rule); }
+html[data-hnt] :is(table, td, tr, body)[bgcolor] { background-color: var(--hnt-paper) !important; }
+html[data-hnt] table { max-width: 100%; }
+html[data-hnt] #hnmain {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: var(--hnt-width);
+  margin: 0 auto;
+  background-color: var(--hnt-paper) !important;
+  border-spacing: 0;
+}
+html[data-hnt] #hnmain > tbody > tr:first-child > td:has(.pagetop) {
+  background: var(--hnt-soft) !important;
+  padding: 10px clamp(6px, 1.2vw, 16px);
+  border-top: 3px solid var(--hnt-accent);
+}
+html[data-hnt] td:has(> .pagetop) { line-height: 1.65 !important; }
+html[data-hnt] .pagetop { color: var(--hnt-muted); font-size: 13px; line-height: 1.6; }
+html[data-hnt] .pagetop a { color: var(--hnt-ink); padding: 2px; }
+html[data-hnt] .pagetop .hnname { font-weight: 700; font-size: 16px; }
+html[data-hnt] .pagetop .topsel a { color: var(--hnt-accent); font-weight: 700; }
+html[data-hnt] #hnmain img[src*="y18"] {
+  background: var(--hnt-accent); border-color: var(--hnt-accent) !important;
+  border-radius: 3px; padding: 2px; display: block; margin-right: 5px;
+}
+html[data-hnt] #hnmain td[bgcolor]:empty { background-color: var(--hnt-accent) !important; }
+html[data-hnt] #hnmain .yclinks a { color: var(--hnt-muted); }
+html[data-hnt] #pagespace { height: 10px !important; }
+
+/* Keep HN's three-row stories and the original hit areas for votes and links. */
+html[data-hnt] :is(table.itemlist, table.fatitem, table.comment-tree, table:has(> tbody > .athing)) {
+  width: 100%;
+  border-spacing: 0;
+}
+html[data-hnt] tr.athing:has(.titleline) > td {
+  padding-top: var(--hnt-gap);
+  vertical-align: baseline;
+}
+html[data-hnt] tr.athing .title, html[data-hnt] .titleline {
+  font: var(--hnt-weight) var(--hnt-size)/1.4 var(--hnt-title);
+  color: var(--hnt-ink);
+}
+html[data-hnt] .titleline > a { color: var(--hnt-ink); font: inherit; overflow-wrap: anywhere; }
+html[data-hnt~="visited"] .titleline > a:visited { color: var(--hnt-visited); }
+html[data-hnt] .titleline > a:hover { color: var(--hnt-link); }
+html[data-hnt] .titleline :is(.sitebit, .sitestr, .sitebit a),
+html[data-hnt] :is(.rank, .subtext, .subline, .score, .age, .comhead, .navs, .reply),
+html[data-hnt] :is(.subtext, .comhead, .reply, .age) a {
+  font: 400 12px/1.6 var(--hnt-chrome);
+  color: var(--hnt-muted);
+}
+html[data-hnt] .titleline .sitebit { display: inline; white-space: normal; }
+html[data-hnt] .rank { font-variant-numeric: tabular-nums; white-space: nowrap; margin-right: 3px; }
+html[data-hnt] .athing > td:has(> .rank) { width: 1%; white-space: nowrap; }
+html[data-hnt] .votelinks { width: 1%; padding: 0 5px; }
+html[data-hnt] .votearrow {
+  background: var(--hnt-accent) !important;
+  clip-path: polygon(50% 8%, 100% 88%, 0 88%);
+  width: 12px; height: 12px;
+  margin: 3px 2px;
+}
+html[data-hnt] .subtext { padding-top: 2px; padding-bottom: var(--hnt-gap); }
+html[data-hnt] .subline > a[href^="item"], html[data-hnt] .subtext > a[href^="item"] {
+  color: var(--hnt-link); font-weight: 600;
+}
+html[data-hnt] .subtext .age a { color: var(--hnt-muted); }
+html[data-hnt] tr.spacer { height: 0 !important; }
+html[data-hnt~="rules"] tr.athing:has(.titleline) + tr:has(.subtext) > td {
+  border-bottom: 1px solid var(--hnt-rule);
+}
+html[data-hnt]:not([data-hnt~="ranks"]) .rank,
+html[data-hnt]:not([data-hnt~="scores"]) .subtext .score { display: none; }
+html[data-hnt] .morelink {
+  display: inline-block; font: 600 14px var(--hnt-chrome);
+  color: var(--hnt-link); padding: 12px 0;
+}
+html[data-hnt] [data-hnt-match="highlight"] .titleline > a {
+  background: color-mix(in srgb, var(--hnt-accent) 17%, var(--hnt-paper));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--hnt-accent) 17%, var(--hnt-paper));
+  border-radius: 2px;
+  color: var(--hnt-ink);
+}
+html[data-hnt] [data-hnt-match="mute"]:not(:hover, :focus-within) .titleline > a {
+  color: var(--hnt-muted); font-weight: 400;
+}
+
+/* Comments and submissions. Preserve HN's collapsed and flagged states. */
+html[data-hnt] .default { min-width: 0 !important; }
+html[data-hnt] .comtr > td { padding-block: 7px; }
+html[data-hnt] td.default > div:has(> .comhead) { margin: 0 0 4px !important; }
+html[data-hnt] .comhead .hnuser { font-weight: 650; color: var(--hnt-ink); }
+html[data-hnt] .comhead .togg, html[data-hnt] .comhead .clicky { color: var(--hnt-link); }
+html[data-hnt~="author"] .comhead [data-hnt-author] { color: var(--hnt-accent); }
+html[data-hnt~="author"] .comhead [data-hnt-author]::after {
+  content: " · author"; font-weight: 500;
+}
+html[data-hnt] .ind img { max-width: min(26vw, 300px); }
+html[data-hnt~="guides"] .ind:not([indent="0"]):has(img:not([width="0"])) {
+  background: linear-gradient(var(--hnt-rule), var(--hnt-rule)) right 4px top / 2px 100% no-repeat;
+}
+html[data-hnt] :is(.comment, .commtext, .toptext, .fatitem .text) {
+  font: 400 var(--hnt-comment-size)/var(--hnt-leading) var(--hnt-body);
+  color: var(--hnt-ink);
+  overflow-wrap: anywhere;
+  max-width: min(var(--hnt-measure), 82vw);
+}
+html[data-hnt] .commtext:not(.noshow) { display: block; }
+html[data-hnt] .commtext:is(.c5a, .c73, .c82, .c88, .c9c, .cae, .cbe, .cce, .cdd) {
+  color: var(--hnt-muted);
+}
+html[data-hnt] :is(.comment, .commtext, .toptext) a {
+  color: var(--hnt-link); text-decoration: underline; text-underline-offset: .15em;
+}
+html[data-hnt] :is(.commtext, .toptext) p { margin: .8em 0 0; }
+html[data-hnt] .reply { margin-top: 5px; }
+html[data-hnt] :is(pre, code, tt) { font: .92em/1.5 var(--hnt-code); color: var(--hnt-ink); }
+html[data-hnt] pre {
+  background: var(--hnt-soft); border-radius: 6px; box-sizing: border-box;
+  max-width: min(100%, 60vw); overflow: auto; padding: .8em;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+html[data-hnt~="focus"] :is(.fatitem .score, .comhead .age) {
+  display: none;
+}
+html[data-hnt~="focus"] .comtr > td { padding-block: 12px; }
+html[data-hnt] :is(input, textarea, select, button) {
+  background: var(--hnt-paper);
+  color: var(--hnt-ink);
+  border: 1px solid var(--hnt-muted);
+  border-radius: 5px;
+  box-sizing: border-box;
+  max-width: min(100%, 78vw);
+  font: 14px/1.5 var(--hnt-chrome);
+  padding: 5px 8px;
+  accent-color: var(--hnt-accent);
+}
+html[data-hnt] textarea {
+  font: var(--hnt-comment-size)/var(--hnt-leading) var(--hnt-body);
+  width: 100%;
+  max-width: min(var(--hnt-measure), 80vw);
+  resize: vertical;
+}
+html[data-hnt] :is(input[type="submit"], input[type="button"], button) {
+  color: var(--hnt-ink); background: var(--hnt-soft); cursor: pointer; font-weight: 600;
+}
+@media (max-width: 620px) {
+  html[data-hnt] .pagetop { font-size: 12px; }
+  html[data-hnt] .ind img { max-width: 13vw; }
+  html[data-hnt] .votelinks { padding-inline: 2px; }
+  html[data-hnt] .titleline .sitebit { display: inline; }
+  html[data-hnt] :is(.comment, .commtext, .toptext) { max-width: min(72vw, var(--hnt-measure)); }
+  html[data-hnt] td:has(> .pagetop) { white-space: normal; }
+  html[data-hnt] :is(input, textarea, select) { max-width: 60vw; }
+}

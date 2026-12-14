@@ -1,0 +1,16 @@
+body { margin: 0; background: #f6f6ef; color: #000; }
+body, td { font: 10pt Verdana, sans-serif; }
+a { text-decoration: none; color: inherit; }
+.pagetop { font-size: 10pt; }
+.rank, .sitebit, .comhead, .subtext, .reply { color: #707070; font-size: 8pt; }
+.votearrow { background: #828282; width: 10px; height: 10px; margin: 3px; clip-path: polygon(50% 0,100% 100%,0 100%); }
+#y { display: inline-grid; place-items: center; width: 20px; height: 20px; color: var(--hnt-paper, white); background: var(--hnt-accent, #f60); border-radius: 3px; }
+.ind img { opacity: 0; }
+[hidden] { display: none !important; }
+html[data-hnt] body { padding: 0 0 8px !important; }
+html[data-hnt] #hnmain > tbody > tr:nth-child(3) > td { padding: 0 14px; }
+html[data-hnt] #hnmain .pagetop { padding-left: 5px; }
+@media (max-width: 455px) {
+  html[data-hnt] #hnmain > tbody > tr:nth-child(3) > td { padding: 0 6px; }
+  .pagetop .hnname { display: block; }
+}
